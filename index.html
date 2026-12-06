@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'apparato digerente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--w:min(100vw - 32px,(100vh - 96px)*16/9);--teal:#0F766E;--blue:#1E3A8A;--sl:#0F172A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1E293B;font-family:Inter,system-ui,sans-serif;color:var(--sl)}
+.bar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0F172A;border-bottom:1px solid #1E293B;color:#F1F5F9;font-size:13px;font-weight:700}
+.bar button{background:#1E293B;border:1px solid #334155;color:#F1F5F9;border-radius:8px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.bar button:hover{background:#334155}.bar .nav{display:flex;gap:8px;align-items:center}
+.prog{height:3px;background:#1E293B}.prog i{display:block;height:100%;width:0;background:#2DD4BF;transition:width .25s}
+.stage{display:flex;justify-content:center;align-items:center;min-height:calc(100vh - 51px);padding:16px}
+.slide{display:none;width:var(--w);height:calc(var(--w)*9/16);font-size:calc(var(--w)/70);padding:2.4em 3.4em 1.3em;flex-direction:column;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:1.2em;box-shadow:0 25px 50px -12px rgba(0,0,0,.45);overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%230F766E' stroke-opacity='.09' stroke-width='1.5'%3E%3Ccircle cx='400' cy='0' r='120'/%3E%3Ccircle cx='400' cy='0' r='180'/%3E%3Ccircle cx='400' cy='0' r='240'/%3E%3Ccircle cx='400' cy='0' r='300'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 0% 100%,rgba(30,58,138,.07),transparent 45%),radial-gradient(circle at 100% 0%,rgba(15,118,110,.07),transparent 40%);background-repeat:no-repeat;background-position:right top,0 0,0 0;background-size:42% auto,auto,auto}
+.slide:not(.cover):after{content:'';position:absolute;left:0;bottom:0;width:22%;height:30%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%231E3A8A' fill-opacity='.10'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(45deg,#000,transparent 70%);mask-image:linear-gradient(45deg,#000,transparent 70%);pointer-events:none}
+.slide>*{position:relative;z-index:1}
+.slide.on{display:flex}
+.k{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 .4em}
+h2{font:800 2em/1.15 Inter,sans-serif;margin:0 0 .6em;color:var(--sl)}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.1em;min-height:0}
+.foot{display:flex;justify-content:space-between;font-size:.7em;color:#64748B;border-top:1px solid #E2E8F0;padding-top:.7em;margin-top:.8em}
+.cols{display:grid;gap:1.4em}
+.col{--c:var(--teal);background:#fff;border:1px solid #E2E8F0;border-top:4px solid var(--c);border-radius:1em;padding:1.1em 1.3em;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.col:nth-child(2){--c:var(--blue)}
+.col h3{font:800 1.3em/1.2 Inter,sans-serif;margin:0 0 .6em;color:var(--c)}
+.col .pg{font-size:.68em;color:var(--c);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .4em}
+ul,ol{margin:0;padding:0;list-style:none}
+.col li{font-size:1.02em;line-height:1.38;padding:.3em 0 .3em 1.1em;position:relative;color:#334155}
+.col li:before{content:"•";position:absolute;left:0;color:var(--c);font-weight:800}
+ol.o{counter-reset:n}ol.o li{counter-increment:n}ol.o li:before{content:counter(n)".";font-weight:800}
+b{font-weight:700;color:var(--sl)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #E2E8F0;border-radius:.9em;overflow:hidden}
+th{background:var(--teal);color:#fff;text-align:left;font-size:.78em;letter-spacing:.04em;padding:.6em 1em;font-weight:700}
+td{padding:.55em 1em;border-bottom:1px solid #E2E8F0;font-size:1em;line-height:1.3;color:#334155}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#F8FAFC}
+td:first-child{font-weight:700;color:var(--sl)}
+.note{background:#fff;border:1px solid #E2E8F0;border-left:4px solid var(--blue);border-radius:.8em;padding:.8em 1.1em;font-size:1.02em;line-height:1.4;color:#334155}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:.6em 1.2em}
+.num div{display:flex;gap:.9em;align-items:center;padding:.65em 1em;background:#fff;border:1px solid #E2E8F0;border-radius:.9em;font-size:1.04em;line-height:1.3;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.num span{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:.9em;display:flex;align-items:center;justify-content:center}
+.num div:nth-child(n+3):nth-child(-n+5) span{background:var(--blue)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:1.5em;align-items:center}
+.split .cols{grid-template-columns:1fr!important;gap:.6em}
+.split .col{padding:.7em 1.1em}.split .col h3{margin:0 0 .25em;font-size:1.1em}.split .col li{font-size:.92em;padding:.15em 0 .15em 1.1em}
+.split .num{grid-template-columns:1fr;gap:.45em}.split .num div{padding:.4em .9em}
+.fig{margin:0;background:#fff;border:1px solid #E2E8F0;border-radius:1em;padding:.7em;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.fig svg{display:block;width:100%;height:auto;max-height:21em}
+.fig figcaption{font-size:.68em;color:#64748B;font-weight:500;margin-top:.5em;text-align:center}
+.cover{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='white' stroke-opacity='.08' stroke-width='1.5'%3E%3Ccircle cx='400' cy='400' r='120'/%3E%3Ccircle cx='400' cy='400' r='200'/%3E%3Ccircle cx='400' cy='400' r='280'/%3E%3Ccircle cx='400' cy='400' r='360'/%3E%3C/g%3E%3C/svg%3E") right bottom/46% auto no-repeat,linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#0F766E 100%);color:#fff;justify-content:center;padding:3.5em 4.5em 1.6em}
+.cover .k{align-self:flex-start;padding:.5em 1.1em;border-radius:99px;background:rgba(20,184,166,.2);border:1px solid rgba(45,212,191,.3);color:#99F6E4;margin-bottom:1.6em}
+.cover h1{font:800 4.4em/1.05 Inter,sans-serif;margin:0 0 .35em;letter-spacing:-.02em}
+.cover p{font-size:1.5em;margin:0;max-width:26em;color:#E2E8F0;line-height:1.45}
+.cover hr{border:0;height:.3em;width:5em;border-radius:9px;background:#2DD4BF;margin:1.8em 0 0;align-self:flex-start}
+.cover .foot{color:#CBD5E1;border-color:rgba(255,255,255,.15);margin-top:auto}
+#idx{display:none;position:fixed;inset:0;background:rgba(2,6,23,.8);z-index:9;padding:5vh 8vw;overflow:auto}
+#idx.on{display:block}
+#idx button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:8px;color:#1E293B;font:600 15px Inter,sans-serif;padding:12px 14px;cursor:pointer}
+#idx button:hover{border-color:var(--teal);background:#F0FDFA}
+@media print{
+ @page{size:landscape;margin:0}
+ :root{--w:100vw}
+ html,body{background:#fff;height:auto}
+ .bar,.prog,#idx{display:none!important}
+ .stage{display:block;padding:0;min-height:0}
+ .slide{display:flex!important;width:100vw;height:100vh;box-shadow:none;border:0;border-radius:0;break-after:page}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span>L'apparato digerente</span>
+ <div class="nav">
+  <button onclick="go(i-1)" aria-label="Indietro">←</button>
+  <button onclick="idx(1)" id="ctr">1 / 16</button>
+  <button onclick="go(i+1)" aria-label="Avanti">→</button>
+ </div>
+</div>
+<div class="prog"><i id="pb"></i></div>
+<div id="idx" role="dialog" aria-modal="true" aria-label="Indice"></div>
+<main class="stage" id="stage"></main>
+
+<script>
+const R1='Relatore 1',R2='Relatore 2',R3='Relatore 3';
+const S=[
+{type:'cover'},
+{k:'Struttura dell\'intervento',t:'Tre relatori, tre parti',type:'cols',n:3,cols:[
+ {pg:'Relatore 1 · slide 3–7',t:'Anatomia e digestione chimica',li:['Organi e parete del tubo','Schema del percorso','Bocca, esofago, stomaco','Fegato, cistifellea, pancreas','Enzimi digestivi']},
+ {pg:'Relatore 2 · slide 8–11',t:'Nutrienti e assorbimento',li:['Digestione di carboidrati, proteine, lipidi','Villo intestinale','Intestino crasso e movimenti']},
+ {pg:'Relatore 3 · slide 12–15',t:'Regolazione e salute',li:['Fasi della digestione','Ormoni e sistema nervoso','Microbiota','Principali patologie']}]},
+{f:R1+' · Anatomia',k:R1+' · Anatomia',t:'Un tubo muscolare con ghiandole annesse',type:'table',w:[28,72],head:['Organo','Funzione principale'],rows:[
+ ['Bocca','Masticazione, insalivazione, inizio digestione dell\'amido'],
+ ['Faringe ed esofago','Deglutizione e trasporto del bolo verso lo stomaco'],
+ ['Stomaco','Rimescolamento, digestione acida delle proteine, formazione del chimo'],
+ ['Intestino tenue','Digestione terminale e assorbimento: duodeno, digiuno, ileo'],
+ ['Intestino crasso','Riassorbimento di acqua e sali, formazione delle feci'],
+ ['Ghiandole annesse','Ghiandole salivari, fegato, pancreas: secrezioni e bile']],
+ note:'<b>Parete a quattro strati</b>, dall\'interno: mucosa, sottomucosa, muscolare (circolare e longitudinale), sierosa.'},
+{k:R1+' · Percorso',t:'Il percorso del cibo e le ghiandole',type:'num',items:[
+ ['Esofago','trasporta il bolo con la peristalsi'],['Stomaco','acido e pepsina, formazione del chimo'],
+ ['Fegato','produce la bile e metabolizza i nutrienti'],['Cistifellea','concentra e rilascia la bile'],
+ ['Pancreas','enzimi e bicarbonato nel duodeno'],['Intestino tenue','digestione terminale e assorbimento'],
+ ['Intestino crasso','riassorbe acqua e forma le feci']]},
+{k:R1+' · Tratto superiore',t:'Bocca, esofago e stomaco',type:'cols',n:3,cols:[
+ {t:'Bocca',li:['<b>Masticazione:</b> frammenta il cibo','<b>Saliva:</b> acqua, mucina, lisozima','<b>Amilasi salivare:</b> amido in maltosio','<b>Deglutizione</b> del bolo']},
+ {t:'Esofago',li:['<b>Peristalsi:</b> onde che spingono il bolo','<b>Cardias</b> (sfintere inferiore): impedisce il reflusso','<b>Muco:</b> lubrifica il transito']},
+ {t:'Stomaco',li:['<b>Chimo:</b> il cibo rimescolato','<b>HCl (pH 1–2):</b> denatura le proteine','<b>Pepsinogeno</b> attivato in pepsina','<b>Muco alcalino:</b> protegge la mucosa','<b>Fattore intrinseco:</b> assorbimento della B12']}]},
+{k:R1+' · Secrezioni',t:'Fegato, cistifellea e pancreas',type:'cols',n:3,cols:[
+ {t:'Fegato',li:['<b>Produce la bile:</b> sali biliari, bilirubina, colesterolo','<b>Vena porta:</b> riceve i nutrienti assorbiti','<b>Metabolizza</b> e immagazzina nutrienti','<b>Detossifica</b> le sostanze di scarto']},
+ {t:'Cistifellea',li:['<b>Concentra</b> e conserva la bile','<b>Si contrae</b> per effetto della colecistochinina (CCK)','<b>Bile:</b> emulsiona i grassi nel duodeno','<b>Non produce enzimi</b>']},
+ {t:'Pancreas',li:['<b>Bicarbonato</b> (pH ~8): neutralizza il chimo','<b>Enzimi esocrini:</b> amilasi, lipasi, proteasi','<b>Tripsinogeno</b> attivato in tripsina nel duodeno','<b>Endocrino:</b> insulina e glucagone']}]},
+{k:R1+' · Enzimi',t:'Enzimi digestivi e substrati',type:'table',w:[30,14,22,34],head:['Enzima','Sede','Substrato','Prodotto'],rows:[
+ ['Amilasi salivare','Bocca','Amido','Maltosio e destrine'],['Pepsina','Stomaco','Proteine','Peptidi'],
+ ['Amilasi pancreatica','Duodeno','Amido','Maltosio e destrine'],['Lipasi pancreatica','Duodeno','Trigliceridi','Acidi grassi e monogliceridi'],
+ ['Tripsina, chimotripsina','Duodeno','Proteine','Peptidi più corti'],['Peptidasi dell\'orletto','Tenue','Piccoli peptidi','Aminoacidi'],
+ ['Maltasi, saccarasi, lattasi','Tenue','Disaccaridi','Glucosio, fruttosio, galattosio']],
+ note:'<b>La bile non è un enzima:</b> emulsiona i grassi e aumenta la superficie su cui agisce la lipasi.'},
+{k:R2+' · Macronutrienti',t:'Carboidrati, proteine e lipidi',type:'cols',n:3,o:1,cols:[
+ {t:'Carboidrati',li:['<b>Bocca:</b> amilasi salivare spezza l\'amido','<b>Stomaco:</b> l\'acidità la inattiva','<b>Duodeno:</b> amilasi pancreatica','<b>Orletto:</b> maltasi, saccarasi, lattasi → monosaccaridi','Le <b>fibre</b> arrivano al crasso']},
+ {t:'Proteine',li:['<b>Stomaco:</b> HCl denatura, pepsina produce peptidi','<b>Duodeno:</b> tripsina, chimotripsina, carbossipeptidasi','<b>Orletto:</b> peptidasi → aminoacidi','<b>Assorbimento</b> attivo, poi vena porta']},
+ {t:'Lipidi',li:['<b>Inizio minimo:</b> lipasi linguale e gastrica','<b>Duodeno:</b> la bile emulsiona i grassi','<b>Lipasi pancreatica</b> → acidi grassi e monogliceridi','<b>Micelle</b> portano i lipidi all\'enterocita','<b>Chilomicroni</b> → vaso chilifero e linfa']}]},
+{k:R2+' · Intestino tenue',t:'Assorbimento: villi e vie di trasporto',type:'cols',n:3,intro:'Pieghe, villi e microvilli aumentano enormemente la superficie. Ogni villo ha enterociti con orletto a spazzola, una rete di capillari e un vaso chilifero.',cols:[
+ {t:'Carboidrati',li:['<b>Glucosio e galattosio:</b> trasporto attivo con il sodio','<b>Fruttosio:</b> diffusione facilitata','<b>Via:</b> capillari e vena porta']},
+ {t:'Proteine',li:['<b>Aminoacidi e piccoli peptidi</b> entrano negli enterociti','<b>Via:</b> capillari e vena porta, verso il fegato']},
+ {t:'Lipidi',li:['<b>Micelle</b> di sali biliari portano i lipidi all\'enterocita','<b>Ricomposti</b> in chilomicroni','<b>Via:</b> vaso chilifero e linfa']}]},
+{k:R2+' · Microstruttura',t:'Struttura e funzione del villo',type:'cols',n:3,cols:[
+ {pg:'1',t:'Enterociti con orletto a spazzola',li:['Microvilli che aumentano la superficie','Qui agiscono gli enzimi terminali e avviene l\'assorbimento']},
+ {pg:'2',t:'Rete capillare',li:['Raccoglie glucosio, aminoacidi, acqua e sali','Li porta alla vena porta, verso il fegato']},
+ {pg:'3',t:'Vaso chilifero',li:['Raccoglie i chilomicroni, cioè i lipidi ricomposti','Li convoglia nella linfa']}]},
+{k:R2+' · Tratto finale',t:'Intestino crasso e movimenti intestinali',type:'cols',n:2,cols:[
+ {t:'Intestino crasso',li:['<b>Segmenti:</b> cieco, colon ascendente, trasverso, discendente, sigma, retto','<b>Acqua ed elettroliti:</b> riassorbimento e compattazione in feci','<b>Microbiota:</b> fermenta le fibre, produce vitamina K e alcune B','<b>Defecazione:</b> distensione del retto, rilassamento degli sfinteri']},
+ {t:'Movimenti intestinali',li:['<b>Peristalsi:</b> onde propulsive lungo il tubo','<b>Segmentazione:</b> rimescola il chimo nel tenue','<b>Movimenti di massa:</b> nel colon, dopo i pasti','<b>Riflesso gastrocolico:</b> il pasto stimola il colon']}]},
+{k:R3+' · Fasi',t:'Le tre fasi e il feedback negativo',type:'table',w:[18,38,44],head:['Fase','Stimolo','Risposta'],rows:[
+ ['Cefalica','Vista, odore, pensiero e sapore del cibo','Via nervo vago: saliva e succo gastrico'],
+ ['Gastrica','Distensione dello stomaco e peptidi','Gastrina: più HCl e pepsinogeno, più motilità'],
+ ['Intestinale','Chimo acido e grassi nel duodeno','Secretina e CCK: bicarbonato, enzimi, bile']],
+ note:'<b>Feedback negativo:</b> nel duodeno il chimo acido e ricco di grassi rallenta lo svuotamento gastrico e la secrezione di acido, così l\'intestino non si sovraccarica.'},
+{k:R3+' · Coordinamento',t:'Controllo nervoso e ormonale',type:'cols',n:2,cols:[
+ {t:'Controllo nervoso',li:['<b>Sistema nervoso enterico:</b> plessi mioenterico e sottomucoso','<b>Parasimpatico (vago):</b> stimola','<b>Simpatico:</b> inibisce']},
+ {t:'Controllo ormonale',li:['<b>Gastrina:</b> stimola la secrezione di HCl','<b>Secretina:</b> bicarbonato dal pancreas','<b>CCK:</b> contrae la cistifellea, stimola gli enzimi pancreatici, dà sazietà']}]},
+{k:R3+' · Microbiota',t:'Un organo in più: il microbiota',type:'cols',n:3,cols:[
+ {t:'Che cos\'è',li:['Comunità di batteri, soprattutto nel colon, di centinaia di specie','La composizione cambia con dieta, età e farmaci']},
+ {t:'Funzioni',li:['Fermenta le fibre: acidi grassi a catena corta che nutrono il colon','Sintetizza vitamina K e alcune B','Compete con i patogeni e addestra il sistema immunitario']},
+ {t:'Disbiosi',li:['Alterazione dell\'equilibrio, per esempio dopo antibiotici','Può favorire diarrea e infezioni da <i>Clostridioides difficile</i>','Probiotici e fibre: effetti variabili, dipendono dal ceppo']}]},
+{k:R3+' · Clinica',t:'Quando qualcosa si altera',type:'table',w:[24,16,34,26],head:['Patologia','Sede','Meccanismo','Manifestazioni'],rows:[
+ ['Reflusso gastroesofageo','Esofago','Cardias incontinente, l\'acido risale','Bruciore, rigurgito'],
+ ['Ulcera peptica','Stomaco, duodeno','<i>H. pylori</i> o FANS indeboliscono il muco','Dolore epigastrico, sanguinamento'],
+ ['Calcolosi biliare','Cistifellea','Cristallizzazione di colesterolo o bilirubina','Colica dopo i pasti'],
+ ['Celiachia','Tenue','Risposta immune al glutine, atrofia dei villi','Malassorbimento, diarrea'],
+ ['Intolleranza al lattosio','Tenue','Carenza di lattasi','Gonfiore, diarrea']]},
+{k:'Conclusione',t:'In sintesi',type:'cols',n:3,cols:[
+ {pg:'Struttura',t:'Un tubo con ghiandole',li:['Bocca, esofago, stomaco, tenue, crasso','Fegato, cistifellea e pancreas versano le secrezioni nel duodeno']},
+ {pg:'Funzione',t:'Digerire e assorbire',li:['Enzimi scompongono i macronutrienti','Il tenue assorbe grazie a villi e microvilli']},
+ {pg:'Controllo',t:'Nervi, ormoni, microbiota',li:['Tre fasi coordinate, con feedback negativo','Il microbiota completa il quadro','Grazie dell\'attenzione: domande?']}]}
+];
+const SV={
+a:`<svg viewBox="0 0 380 410" role="img" aria-label="Schema numerato dell'apparato digerente"><path d="M182 22V110C182 120 190 124 196 126" fill="none" stroke="#EA580C" stroke-width="14" stroke-linecap="round"/><path d="M182 22V110C182 120 190 124 196 126" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/><path d="M72 118C72 95 148 90 184 106C192 110 188 126 164 138C132 154 88 164 74 148C68 140 72 126 72 118Z" fill="#B91C1C" opacity=".88" stroke="#7F1D1D" stroke-width="2"/><path d="M138 144C132 154 134 166 144 168C154 170 160 158 152 146Z" fill="#0F766E" stroke="#115E59" stroke-width="2"/><path d="M148 145L176 172" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><path d="M194 118C225 104 275 118 278 156C280 192 246 212 206 206C184 202 174 188 176 174C178 162 192 158 196 144C198 134 188 122 194 118Z" fill="#F97316" opacity=".85" stroke="#C2410C" stroke-width="2.2"/><path d="M184 194C205 186 258 184 276 194C284 198 280 212 264 214C236 216 200 214 184 206C178 202 178 196 184 194Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/><path d="M178 176C158 182 156 214 178 224" fill="none" stroke="#FB923C" stroke-width="12" stroke-linecap="round"/><path d="M145 245C175 235 225 235 235 252C245 268 140 264 140 282C140 300 240 292 238 310C236 328 148 322 152 338C156 350 205 348 222 342" fill="none" stroke="#F472B6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 345V232C108 216 122 212 140 214L245 218C264 220 274 232 274 250V342C274 360 256 368 230 368L200 368C190 368 188 376 188 390" fill="none" stroke="#1E3A8A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/><path d="M108 345V232C108 216 122 212 140 214L245 218C264 220 274 232 274 250V342C274 360 256 368 230 368L200 368C190 368 188 376 188 390" fill="none" stroke="#93C5FD" stroke-width="14" stroke-linecap="round" stroke-dasharray="10 12" opacity=".55"/><g stroke="#0F172A" stroke-width="1.5"><path d="M182 54H232M258 145L312 132M95 115L54 88M136 160L62 174M274 202H316M215 292H316M102 300H60"/></g><g fill="#0F766E"><circle cx="246" cy="54" r="13"/><circle cx="326" cy="130" r="13"/><circle cx="332" cy="292" r="13"/><circle cx="44" cy="300" r="13"/></g><g fill="#1E3A8A"><circle cx="42" cy="80" r="13"/><circle cx="46" cy="176" r="13"/><circle cx="332" cy="202" r="13"/></g><g fill="#fff" font-size="13" font-weight="800" text-anchor="middle"><text x="246" y="59">1</text><text x="326" y="135">2</text><text x="42" y="85">3</text><text x="46" y="181">4</text><text x="332" y="207">5</text><text x="332" y="297">6</text><text x="44" y="305">7</text></g></svg><figcaption>Numeri 1–7 come nell'elenco: tubo digerente e ghiandole annesse</figcaption>`,
+b:`<svg viewBox="0 0 380 400" role="img" aria-label="Sezione di un villo intestinale"><rect x="40" y="340" width="300" height="36" rx="8" fill="#E2E8F0"/><path d="M105 345V145C105 82 275 82 275 145V345Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><path d="M90 345V142C90 62 290 62 290 142V345" fill="none" stroke="#FDBA74" stroke-width="24" stroke-linecap="round"/><path d="M77 340V142C77 48 303 48 303 142V340" fill="none" stroke="#EA580C" stroke-width="5" stroke-dasharray="3 3"/><g fill="#9A3412"><circle cx="90" cy="290" r="4"/><circle cx="90" cy="235" r="4"/><circle cx="90" cy="180" r="4"/><circle cx="115" cy="112" r="4"/><circle cx="190" cy="82" r="4"/><circle cx="265" cy="112" r="4"/><circle cx="290" cy="180" r="4"/><circle cx="290" cy="235" r="4"/><circle cx="290" cy="290" r="4"/></g><path d="M190 365V148" stroke="#0F766E" stroke-width="18" stroke-linecap="round"/><path d="M190 365V148" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round"/><path d="M142 365V155C142 115 238 115 238 155V365" fill="none" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/><path d="M158 365V165C158 130 222 130 222 165V365" fill="none" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round"/><path d="M142 200H158M142 250H158M142 300H158M222 200H238M222 250H238M222 300H238" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round"/><path d="M82 125L46 105M238 220H322M190 275H52" stroke="#0F172A" stroke-width="1.5"/><circle cx="34" cy="98" r="14" fill="#EA580C"/><circle cx="338" cy="220" r="14" fill="#1E3A8A"/><circle cx="36" cy="275" r="14" fill="#0F766E"/><g fill="#fff" font-size="14" font-weight="800" text-anchor="middle"><text x="34" y="103">1</text><text x="338" y="225">2</text><text x="36" y="280">3</text></g></svg><figcaption>Epitelio assorbente, capillari (rosso/blu) e vaso chilifero (verde)</figcaption>`,
+c:`<svg viewBox="0 0 320 340" role="img" aria-label="Mucosa del colon e microbiota"><rect x="16" y="16" width="288" height="175" rx="8" fill="#EFF6FF"/><path d="M16 175Q90 165 160 175T304 175V228H16Z" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.5"/><g fill="#FDE68A" stroke="#D97706" stroke-width="1.5"><rect x="20" y="228" width="44" height="62" rx="6"/><rect x="67" y="228" width="44" height="62" rx="6"/><rect x="114" y="228" width="44" height="62" rx="6"/><rect x="161" y="228" width="44" height="62" rx="6"/><rect x="208" y="228" width="44" height="62" rx="6"/><rect x="255" y="228" width="44" height="62" rx="6"/></g><g fill="#B45309"><circle cx="42" cy="264" r="5"/><circle cx="89" cy="264" r="5"/><circle cx="136" cy="264" r="5"/><circle cx="183" cy="264" r="5"/><circle cx="230" cy="264" r="5"/><circle cx="277" cy="264" r="5"/></g><rect x="20" y="294" width="279" height="30" rx="6" fill="#E2E8F0"/><g fill="#1E3A8A"><circle cx="85" cy="309" r="8"/><circle cx="160" cy="309" r="8"/><circle cx="235" cy="309" r="8"/></g><g fill="#0F766E"><rect x="44" y="46" width="34" height="12" rx="6" transform="rotate(-18 44 46)"/><rect x="135" y="38" width="36" height="12" rx="6" transform="rotate(14 135 38)"/><rect x="225" y="54" width="34" height="12" rx="6" transform="rotate(-10 225 54)"/><rect x="82" y="112" width="36" height="12" rx="6" transform="rotate(22 82 112)"/><rect x="195" y="122" width="34" height="12" rx="6" transform="rotate(-15 195 122)"/><circle cx="152" cy="102" r="7"/><circle cx="164" cy="106" r="7"/></g><g fill="#1E3A8A"><rect x="92" y="68" width="30" height="11" rx="5.5" transform="rotate(8 92 68)"/><rect x="182" y="76" width="32" height="11" rx="5.5" transform="rotate(-24 182 76)"/><rect x="42" y="138" width="30" height="11" rx="5.5" transform="rotate(-8 42 138)"/><rect x="246" y="136" width="30" height="11" rx="5.5" transform="rotate(18 246 136)"/></g><g fill="#2563EB"><circle cx="255" cy="96" r="7"/><circle cx="62" cy="92" r="6"/></g></svg><figcaption>Microbiota nel lume, strato di muco e barriera epiteliale</figcaption>`};
+S[3].svg='a';S[9].svg='b';S[13].svg='c';
+const N=S.length,st=document.getElementById('stage');let i=0;
+const li=(a,o)=>'<'+(o?'ol class="o"':'ul')+'>'+a.map(x=>'<li>'+x+'</li>').join('')+'</'+(o?'ol':'ul')+'>';
+function render(s,n){
+ if(s.type=='cover')return `<section class="slide cover"><p class="k">Anatomia e fisiologia</p><h1>L'apparato digerente</h1><p>Dalla bocca all'assorbimento: organi, secrezioni, enzimi e regolazione</p><hr><div class="foot" style="margin-top:2.4em"><span>Tre relatori</span><span>Frecce ← → · I indice</span></div></section>`;
+ let b='';
+ if(s.type=='cols'){
+  b=(s.intro?`<div class="note">${s.intro}</div>`:'')+`<div class="cols" style="grid-template-columns:repeat(${s.n},1fr)">`+s.cols.map(c=>`<div class="col">${c.pg?`<p class="pg">${c.pg}</p>`:''}<h3>${c.t}</h3>${li(c.li,s.o)}</div>`).join('')+'</div>';
+ }else if(s.type=='table'){
+  b=`<table><thead><tr>${s.head.map((h,j)=>`<th style="width:${s.w[j]}%">${h}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table>`+(s.note?`<div class="note">${s.note}</div>`:'');
+ }else if(s.type=='num'){
+  b='<div class="num">'+s.items.map((x,j)=>`<div><span>${j+1}</span><p style="margin:0"><b>${x[0]}:</b> ${x[1]}</p></div>`).join('')+'</div>';
+ }
+ if(s.svg)b='<div class="split"><figure class="fig">'+SV[s.svg]+'</figure><div>'+b+'</div></div>';
+ return `<section class="slide"><p class="k">${s.k}</p><h2>${s.t}</h2><div class="body">${b}</div><div class="foot"><span>L'apparato digerente</span><span>${n} / ${N}</span></div></section>`;
+}
+st.innerHTML=S.map((s,j)=>render(s,j+1)).join('');
+const sl=[...st.children];
+const ix=document.getElementById('idx');
+ix.innerHTML=S.map((s,j)=>`<button onclick="go(${j});idx(0)">${j+1}. ${s.type=='cover'?'Copertina':s.t}</button>`).join('');
+function go(n){if(n<0||n>=N)return;sl[i].classList.remove('on');i=n;sl[i].classList.add('on');
+ document.getElementById('ctr').textContent=(i+1)+' / '+N;document.getElementById('pb').style.width=((i+1)/N*100)+'%';}
+function idx(v){ix.classList.toggle('on',v===undefined?!ix.classList.contains('on'):!!v)}
+document.addEventListener('keydown',e=>{
+ if(ix.classList.contains('on')){if(e.key=='Escape'||e.key=='i'||e.key=='I')idx(0);return}
+ const k=e.key;
+ if(k=='ArrowRight'||k=='PageDown'||k==' '){e.preventDefault();go(i+1)}
+ else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();go(i-1)}
+ else if(k=='Home')go(0);else if(k=='End')go(N-1);
+ else if(k=='i'||k=='I')idx(1);
+});
+let tx=0;st.addEventListener('touchstart',e=>tx=e.changedTouches[0].screenX,{passive:true});
+st.addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-tx;if(Math.abs(d)>60)go(i+(d<0?1:-1))},{passive:true});
+go(0);
+</script>
+</body>
+</html>
